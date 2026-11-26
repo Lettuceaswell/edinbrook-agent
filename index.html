@@ -106,7 +106,7 @@ const el = (tag, attrs = {}, ...kids) => {
   return n;
 };
 const WPM = 135;
-const BUDGET = { floor: 90, avg: 160, ceil: 225, prayer: 75 };
+const BUDGET = { floor: 90, avg: 135, ceil: 225, prayer: 75 };
 const LIB = [
   ["Edinbrook Sunday", "https://claude.ai/artifact/4qr64XwTBeN4JdxcYe7Zoa"],
   ["WL Influence Handbook", "https://claude.ai/artifact/DjsYaXjo49FbUC7QsYTG93"],
@@ -240,7 +240,7 @@ function viewLines() {
   f.append(el("div", { class: "row", style: "justify-content:space-between" },
     el("div", { style: "flex:1;min-width:0" }, el("div", { class: "eyebrow" }, S.sunday.label || S.sunday.date)),
     el("span", { class: "pill num" }, fmt(total))));
-  const bar = el("div", { class: "bar", title: "1:30 floor · 2:40 average · 3:45 ceiling" },
+  const bar = el("div", { class: "bar", title: "1:30 floor · 2:15 average · 3:45 ceiling" },
     el("i", { style: `width:${Math.min(100, total / BUDGET.ceil * 100)}%` }),
     el("b", { style: `left:${BUDGET.floor / BUDGET.ceil * 100}%` }), el("b", { style: `left:${BUDGET.avg / BUDGET.ceil * 100}%` }));
   f.append(bar);
@@ -428,7 +428,7 @@ function viewSunday() {
     el("div", { class: "eyebrow" }, S.sunday ? (S.sunday.label || S.sunday.date) : "Stage voice"),
     el("div", { class: "row", style: "gap:18px" },
       el("div", {}, el("div", { class: "big num" }, fmt(total)), el("div", { class: "muted" }, "your lines")),
-      el("div", { class: "kv num" }, "Floor", "1:30", "Average", "2:40", "Ceiling", "3:45", "Prayer", "≤ 1:15")),
+      el("div", { class: "kv num" }, "Floor", "1:30", "Average", "2:15", "Ceiling", "3:45", "Prayer", "≤ 1:15")),
     prayer ? el("div", { class: "muted num" }, `Prayer now ${fmt(estSecs(textOf(prayer)))}`) : null,
     S.sunday && S.sunday.plan_url && /^https:\/\//.test(S.sunday.plan_url) ? el("a", { href: S.sunday.plan_url, target: "_blank", rel: "noopener" }, "Plan in Planning Center") : null));
   f.append(el("div", { class: "card" }, el("div", { class: "eyebrow" }, "Five checks"),
