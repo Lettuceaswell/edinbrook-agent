@@ -1,0 +1,52 @@
+{
+ "sundays": [
+  {
+   "date": "2026-11-29",
+   "label": "Nov 29 · Advent 1 · Christmas Carols part 1",
+   "plan_url": "https://services.planningcenteronline.com/plans/90962184",
+   "id": "2026-11-29"
+  }
+ ],
+ "lines": [
+  {
+   "cue": "After the countdown, before The Lion and the Lamb. Recall one real reason you're glad to be there before you speak.",
+   "date": "2026-11-29",
+   "draft": "Good morning, **Edinbrook**. If you're new, here's what's next: we'll sing for about **twenty** minutes. Sing as much as you like, or simply **listen**. Nobody's going to put you on the **spot**. Today is the first Sunday of **Advent**, the four weeks the church has always spent getting ready for Christmas. So let's stand together, and let's start **getting ready**.",
+   "label": "Orient + call",
+   "order": 1,
+   "secs_max": 40,
+   "slot": "Before Song #1",
+   "id": "2026-11-29__open"
+  },
+  {
+   "cue": "Over the last chord of The Lion and the Lamb, before Janae starts Hosanna. Say it at a song boundary, never inside a build.",
+   "date": "2026-11-29",
+   "draft": "This next song uses an old word: **hosanna**. It's Hebrew, and it means \"**save us**, please.\" The crowd shouted it when Jesus rode into Jerusalem. So when we sing it, we're doing two things at once: asking for **help**, and giving **praise**.",
+   "label": "Set up a strange word",
+   "order": 2,
+   "secs_max": 45,
+   "slot": "Into Song #2",
+   "id": "2026-11-29__setup"
+  },
+  {
+   "cue": "After Holy Forever, over a pad. The greeting cue at the end is a cue, not an item.",
+   "date": "2026-11-29",
+   "draft": "Let's pray. God, some of us walked in this morning carrying a **lot**: a long week, a full calendar, maybe an empty seat at the table this year. You see all of it. Thank you that you didn't wait for us to have it together before you came **close**. You are **holy**, holy forever. As we start getting ready for Christmas, we want everyone in this room to **know you**, Jesus, not only to know about you. Give us voices to sing and hearts that are open. In Jesus' name, amen. Before we go on, turn to someone near you and say good morning.",
+   "label": "Gather the room",
+   "order": 3,
+   "secs_max": 75,
+   "slot": "Prayer",
+   "id": "2026-11-29__prayer"
+  },
+  {
+   "cue": "After the message, before Joy to the World. Catch one phrase from the sermon while it's preached and drop it into the gap.",
+   "date": "2026-11-29",
+   "draft": "This morning we heard, \"[**one phrase from the sermon**].\" That's why we sing this next one. And if you met someone new today, they probably liked you **more** than you think. After this song, find them and ask one more **question**. Let's stand and sing **Joy to the World**.",
+   "label": "Bridge, send-off, invite",
+   "order": 4,
+   "secs_max": 40,
+   "slot": "Before Song #4",
+   "id": "2026-11-29__bridge"
+  }
+ ]
+}

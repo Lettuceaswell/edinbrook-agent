@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F5F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F161C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Edinbrook">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>Edinbrook Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600;700&display=swap">
+<style>
+/* Layout: one phone column, sticky tab bar at the bottom, cards only where a thing is tappable */
+:root{
+  --bg:#F3F5F6; --surface:#FFFFFF; --ink:#16212B; --muted:#5A6B78; --line:#D8DFE4;
+  --accent:#2C6A8A; --accent-ink:#FFFFFF; --gold:#A8801F; --gold-soft:#F4ECD6;
+  --good:#2E7D4F; --warn:#A8641F; --bad:#B23A3A;
+  --display:"Sora",system-ui,sans-serif; --text:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F161C; --surface:#18222B; --ink:#E7EDF1; --muted:#93A4B1; --line:#2A3743;
+  --accent:#6FB0D2; --accent-ink:#0B1218; --gold:#E2BE62; --gold-soft:#2E2817;
+  --good:#6CC38F; --warn:#E0A35E; --bad:#EE7B7B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F161C; --surface:#18222B; --ink:#E7EDF1; --muted:#93A4B1; --line:#2A3743;
+  --accent:#6FB0D2; --accent-ink:#0B1218; --gold:#E2BE62; --gold-soft:#2E2817;
+  --good:#6CC38F; --warn:#E0A35E; --bad:#EE7B7B; color-scheme:dark}
+html,body{height:100%;margin:0}
+*{-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--text);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:640px;margin:0 auto;padding-block:calc(14px + env(safe-area-inset-top,0px)) 96px;display:flex;flex-direction:column;gap:14px}
+h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:1.25rem} h3{font-size:1.02rem}
+.eyebrow{font:600 .72rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)} .num{font-variant-numeric:tabular-nums}
+button,.btn{font:600 .92rem/1 var(--display);border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tap{cursor:pointer} .tap:active{transform:scale(.995)}
+.pill{font:600 .72rem/1 var(--display);padding:5px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.due{color:var(--warn);border-color:var(--warn)} .pill.ok{color:var(--good);border-color:var(--good)} .pill.new{color:var(--accent);border-color:var(--accent)}
+.bar{height:10px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.bar>i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:99px}
+.bar>b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.script{font-size:1.22rem;line-height:1.65;word-wrap:break-word}
+.script strong{color:var(--gold);font-weight:700}
+.w{display:inline;border-radius:4px;padding:0 1px}
+.w.hid{color:transparent;background:var(--line);cursor:pointer}
+.w.peek{color:var(--muted);background:transparent}
+.cue{font-size:.85rem;color:var(--muted);border-left:3px solid var(--gold);padding-left:10px}
+textarea{width:100%;box-sizing:border-box;min-height:180px;font:1.08rem/1.55 var(--text);color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+.seg{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;padding:9px 12px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:400 1.02rem/1 var(--text);padding:9px 11px}
+.built{min-height:2.4em;font-size:1.15rem}
+.shake{animation:sh .25s} @keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+.diff .miss{color:var(--bad);text-decoration:line-through} .diff .hit{color:var(--good)}
+.score{font:700 2rem/1 var(--display)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  display:flex;justify-content:center;gap:4px;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+nav.tabs button{flex:1;max-width:200px;border:0;background:transparent;flex-direction:column;gap:3px;font-size:.75rem;color:var(--muted)}
+nav.tabs button[aria-current="page"]{color:var(--accent)}
+nav.tabs svg{width:22px;height:22px}
+.list{display:flex;flex-direction:column;gap:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.95rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);
+  padding:9px 14px;border-radius:10px;font:600 .85rem/1.2 var(--display);z-index:20}
+.big{font:700 2.4rem/1 var(--display)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<main id="app"></main>
+<nav class="tabs" id="tabs"></nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return n;
+};
+const WPM = 135;
+const BUDGET = { floor: 90, avg: 160, ceil: 225, prayer: 75 };
+const LIB = [
+  ["Edinbrook Sunday", "https://claude.ai/artifact/4qr64XwTBeN4JdxcYe7Zoa"],
+  ["WL Influence Handbook", "https://claude.ai/artifact/DjsYaXjo49FbUC7QsYTG93"],
+  ["Volunteer health", "https://claude.ai/artifact/RdryBejKkP1Cb5gLkWRfsU"],
+  ["Attendance Impact Study", "https://claude.ai/artifact/XfxnTqp5JWzydL11G5sLie"],
+  ["Set List Theology Script", "https://claude.ai/artifact/HLxzf4pTst6Zod9B9o5vZ5"],
+  ["Liking Gap Plan", "https://claude.ai/artifact/AJQNAEqt3zSYJEzR8e5HqN"],
+  ["Nov 8 Stage Card", "https://claude.ai/artifact/4955D3HZE1uEECLo8wrLiT"],
+  ["Edinbrook cloud check", "https://claude.ai/artifact/9x4XHp6tZEiwpdAfmHTbzw"],
+];
+const ICON = {
+  lines: '<path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  sunday: '<rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  library: '<path d="M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 .8-3.6 14.4-3-.8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+};
+
+// ---------- state ----------
+const S = { tab: "lines", sunday: null, sundays: [], lines: [], progress: {}, open: null, mode: "read",
+  db: null, tts: null, dict: null, sample: null, loaded: false };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("ea." + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("ea." + k, JSON.stringify(v)); } catch {} },
+};
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2200); }
+
+// ---------- text helpers ----------
+const plain = t => (t || "").replace(/\*\*/g, "");
+const textOf = l => (l.mine && l.mine.trim()) ? l.mine : l.draft || "";
+const words = t => plain(t).split(/\s+/).filter(Boolean);
+const estSecs = t => Math.round(words(t).length * 60 / WPM);
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function tokens(t) { // [{w, bold}]
+  const out = []; let bold = false;
+  for (const part of (t || "").split(/(\*\*)/)) {
+    if (part === "**") { bold = !bold; continue; }
+    for (const w of part.split(/\s+/).filter(Boolean)) out.push({ w, bold });
+  }
+  return out;
+}
+function sentences(t) { return plain(t).match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) || []; }
+function seeded(seed) { let x = parseInt(hash(seed), 36) || 1; return () => (x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }
+function lcs(a, b) { // word-level LCS alignment
+  const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const hit = new Array(m).fill(false); let i = 0, j = 0;
+  while (i < m && j < n) { if (a[i] === b[j]) { hit[i] = true; i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
+  return { n: d[0][0], hit };
+}
+
+// ---------- spaced repetition ----------
+function sundayCap() {
+  if (!S.sunday) return null;
+  const d = new Date(S.sunday.date + "T07:30:00"); return d > new Date() ? d : null;
+}
+function prog(l) {
+  const p = S.progress[l.id];
+  if (!p || p.textHash !== hash(textOf(l))) return { stage: 0, intervalMin: 0, due: null, best: 0, reps: 0, fresh: true };
+  return p;
+}
+function status(l) {
+  const p = prog(l);
+  if (p.fresh) return ["new", "New"];
+  if (p.stage >= 4) return ["ok", "Locked in"];
+  if (!p.due || new Date(p.due) <= new Date()) return ["due", "Due"];
+  const mins = (new Date(p.due) - new Date()) / 6e4;
+  return ["", mins < 60 ? `${Math.ceil(mins)} min` : mins < 1440 ? `${Math.round(mins / 60)} h` : `${Math.round(mins / 1440)} d`];
+}
+async function grade(l, acc) {
+  const p = { ...prog(l) }; delete p.fresh;
+  let iv = p.intervalMin || 0;
+  if (acc >= .95) { iv = p.stage === 0 ? 60 : Math.max(60, iv * 2.5); p.stage = (p.stage || 0) + 1; }
+  else if (acc >= .8) { iv = Math.max(30, iv * 1.3); }
+  else { iv = 10; p.stage = Math.max(0, (p.stage || 0) - 1); }
+  let due = new Date(Date.now() + iv * 6e4);
+  const cap = sundayCap(); if (cap && due > cap) due = cap;
+  Object.assign(p, { intervalMin: Math.round(iv), due: due.toISOString(), best: Math.max(p.best || 0, acc),
+    last: acc, reps: (p.reps || 0) + 1, at: new Date().toISOString(), textHash: hash(textOf(l)), date: l.date, item: l.id });
+  S.progress[l.id] = p; persist();
+}
+
+// ---------- data ----------
+function persist() { store.set("cache", { sundays: S.sundays, lines: S.lines, progress: S.progress }); }
+function pickSunday() {
+  const today = new Date().toISOString().slice(0, 10);
+  const up = S.sundays.filter(s => s.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  S.sunday = up[0] || S.sundays.slice().sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+}
+const curLines = () => S.sunday ? S.lines.filter(l => l.date === S.sunday.date).sort((a, b) => a.order - b.order) : [];
+async function load() {
+  const c = store.get("cache", null);
+  if (c) { Object.assign(S, { sundays: c.sundays || [], lines: c.lines || [], progress: c.progress || {} }); overlayMine(); pickSunday(); render(); }
+  try {
+    const r = await fetch("lines.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    S.sundays = j.sundays || []; S.lines = j.lines || [];
+    S.progress = store.get("cache", {}).progress || S.progress || {};
+    overlayMine(); pickSunday(); persist();
+  } catch (e) { if (S.sundays.length) toast("Offline copy"); }
+  S.loaded = true; render();
+}
+function overlayMine() {
+  const m = store.get("mine", {});
+  for (const l of S.lines) if (m[l.id]) { l.mine = m[l.id].text; l.mineAt = m[l.id].at; }
+}
+
+// ---------- views ----------
+function render() {
+  const app = $("#app"); app.replaceChildren();
+  if (S.tab === "lines") app.append(S.open ? viewLine() : (S.run ? viewRun() : viewLines()));
+  if (S.tab === "sunday") app.append(viewSunday());
+  if (S.tab === "library") app.append(viewLibrary());
+  renderTabs();
+}
+function renderTabs() {
+  const t = $("#tabs"); t.replaceChildren();
+  for (const [k, label] of [["lines", "Lines"], ["sunday", "Sunday"], ["library", "Library"]]) {
+    const b = el("button", { "aria-current": S.tab === k ? "page" : false, onclick: () => { S.tab = k; S.open = null; S.run = null; render(); scrollTo(0, 0); } });
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`; b.append(label); t.append(b);
+  }
+}
+function emptyState(msg) { return el("div", { class: "card" }, el("h3", {}, msg)); }
+
+function viewLines() {
+  const f = document.createDocumentFragment();
+  if (!S.sunday) { f.append(emptyState(S.loaded ? "No script yet. Ask Claude for this Sunday's lines." : "Loading lines…")); return f; }
+  const ls = curLines(), total = ls.reduce((a, l) => a + estSecs(textOf(l)), 0);
+  const due = ls.filter(l => ["due", "new"].includes(status(l)[0]));
+  f.append(el("div", { class: "row", style: "justify-content:space-between" },
+    el("div", { style: "flex:1;min-width:0" }, el("div", { class: "eyebrow" }, S.sunday.label || S.sunday.date)),
+    el("span", { class: "pill num" }, fmt(total))));
+  const bar = el("div", { class: "bar", title: "1:30 floor · 2:40 average · 3:45 ceiling" },
+    el("i", { style: `width:${Math.min(100, total / BUDGET.ceil * 100)}%` }),
+    el("b", { style: `left:${BUDGET.floor / BUDGET.ceil * 100}%` }), el("b", { style: `left:${BUDGET.avg / BUDGET.ceil * 100}%` }));
+  f.append(bar);
+  f.append(el("div", { class: "row" },
+    el("button", { class: "primary", disabled: !due.length, onclick: () => { S.open = due[0].id; S.mode = prog(due[0]).fresh ? "read" : "recall"; render(); } },
+      due.length ? `Practice ${due.length} due` : "All caught up"),
+    el("button", { onclick: () => { S.run = { i: 0, reveal: false }; render(); } }, "Full run")));
+  const list = el("div", { class: "list" });
+  for (const l of ls) {
+    const [cls, lab] = status(l), secs = estSecs(textOf(l));
+    const over = secs > l.secs_max;
+    list.append(el("div", { class: "card tap", role: "button", tabindex: "0", onclick: () => { S.open = l.id; S.mode = "read"; render(); scrollTo(0, 0); },
+      onkeydown: e => { if (e.key === "Enter") e.currentTarget.click(); } },
+      el("div", { class: "row", style: "justify-content:space-between" },
+        el("div", { class: "eyebrow" }, l.slot),
+        el("div", { class: "row" }, el("span", { class: "pill num", style: over ? "color:var(--warn);border-color:var(--warn)" : "" }, `${fmt(secs)} / ${fmt(l.secs_max)}`), el("span", { class: "pill " + cls }, lab))),
+      el("h3", {}, l.label),
+      el("div", { class: "muted", style: "font-size:.92rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical" }, plain(textOf(l)))));
+  }
+  f.append(list);
+  return f;
+}
+
+function header(l) {
+  const secs = estSecs(textOf(l));
+  return el("div", { class: "row", style: "justify-content:space-between" },
+    el("button", { onclick: () => { S.open = null; render(); } }, "‹ Lines"),
+    el("span", { class: "pill num" }, `${words(textOf(l)).length} words · ${fmt(secs)} / ${fmt(l.secs_max)}`));
+}
+function viewLine() {
+  const l = S.lines.find(x => x.id === S.open); if (!l) { S.open = null; return viewLines(); }
+  const f = document.createDocumentFragment();
+  f.append(header(l));
+  f.append(el("div", {}, el("div", { class: "eyebrow" }, l.slot), el("h2", {}, l.label)));
+  if (l.cue) f.append(el("div", { class: "cue" }, l.cue));
+  const modes = [["read", "Read"], ["edit", "Make it mine"], ["fade", "Fade"], ["letters", "Letters"], ["build", "Build"], ["recall", "Recall"]];
+  f.append(el("div", { class: "seg", role: "toolbar" }, modes.map(([k, lab]) =>
+    el("button", { "aria-pressed": S.mode === k ? "true" : "false", onclick: () => { S.mode = k; S.fade = 1; S.build = null; render(); } }, lab))));
+  const body = el("div", { class: "card" });
+  ({ read: mRead, edit: mEdit, fade: mFade, letters: mLetters, build: mBuild, recall: mRecall })[S.mode](l, body);
+  f.append(body);
+  return f;
+}
+function scriptHTML(t, hideFn) {
+  const box = el("div", { class: "script" });
+  tokens(t).forEach((tk, i) => {
+    const hidden = hideFn && hideFn(i, tk);
+    const span = el(tk.bold ? "strong" : "span", { class: "w" + (hidden === true ? " hid" : "") }, hidden === "letter" ? tk.w.replace(/[A-Za-z0-9']+/g, m => m[0] + "·".repeat(Math.max(0, Math.min(m.length - 1, 3)))) : tk.w);
+    if (hidden === true) span.addEventListener("click", () => span.classList.replace("hid", "peek"));
+    box.append(span, " ");
+  });
+  return box;
+}
+function mRead(l, c) {
+  c.append(scriptHTML(textOf(l)));
+  const row = el("div", { class: "row" });
+  const sw = el("button", {}, "Time me");
+  let t0 = null, iv = null;
+  sw.onclick = () => {
+    if (!t0) { t0 = Date.now(); sw.textContent = "0:00 · stop"; iv = setInterval(() => sw.textContent = fmt((Date.now() - t0) / 1000) + " · stop", 250); }
+    else { clearInterval(iv); const s = (Date.now() - t0) / 1000; t0 = null; sw.textContent = "Time me";
+      toast(`${fmt(s)} spoken · target ${fmt(l.secs_max)}${s > l.secs_max ? " · over" : ""}`); }
+  };
+  row.append(sw);
+  if (S.tts) row.append(el("button", { onclick: () => S.tts.speak(plain(textOf(l)), { rate: 1 }).catch(() => {}) }, "Hear it"));
+  c.append(row);
+  if (l.mine && l.mine.trim()) c.append(el("details", {}, el("summary", { class: "muted" }, "Claude's draft"), el("div", { class: "muted", style: "margin-top:6px" }, plain(l.draft))));
+}
+function mEdit(l, c) {
+  const ta = el("textarea", { id: "ed-" + l.id, "aria-label": "Your version" }); ta.value = textOf(l);
+  const meta = el("div", { class: "muted num" });
+  const upd = () => { const s = estSecs(ta.value); meta.textContent = `${words(ta.value).length} words · ${fmt(s)} of ${fmt(l.secs_max)}${s > l.secs_max ? " · over" : ""}`; meta.style.color = s > l.secs_max ? "var(--warn)" : ""; };
+  ta.addEventListener("input", upd); upd();
+  const save = el("button", { class: "primary", onclick: async () => {
+    l.mine = ta.value.trim(); l.mineAt = new Date().toISOString();
+    const m = store.get("mine", {}); if (l.mine) m[l.id] = { text: l.mine, at: l.mineAt }; else delete m[l.id]; store.set("mine", m);
+    persist(); render(); toast("Saved");
+  } }, "Save");
+  const reset = el("button", { onclick: () => { ta.value = l.draft; upd(); } }, "Back to draft");
+  const row = el("div", { class: "row" }, save, reset);
+  row.append(el("button", { onclick: async () => {
+    const t = `${l.date} · ${l.slot} · ${l.label}\n${ta.value.trim()}`;
+    try { await navigator.clipboard.writeText(t); toast("Copied. Paste it to Claude."); } catch { ta.select(); toast("Selected. Copy it to Claude."); }
+  } }, "Send my version"));
+  c.append(ta, meta, row);
+}
+function mFade(l, c) {
+  const toks = tokens(textOf(l)), rnd = seeded(l.id), order = toks.map((_, i) => [rnd(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const lvl = S.fade || 1, k = Math.round(toks.length * Math.min(1, lvl / 5));
+  const hide = new Set(order.slice(0, k));
+  c.append(el("div", { class: "eyebrow" }, `Level ${lvl} of 5 · tap a gap to peek`), scriptHTML(textOf(l), i => hide.has(i)));
+  c.append(el("div", { class: "row" },
+    el("button", { disabled: lvl <= 1, onclick: () => { S.fade = lvl - 1; render(); } }, "Easier"),
+    el("button", { class: "primary", onclick: () => { if (lvl < 5) { S.fade = lvl + 1; render(); } else { S.mode = "recall"; render(); } } }, lvl < 5 ? "Harder" : "Now recall it")));
+}
+function mLetters(l, c) {
+  c.append(scriptHTML(textOf(l), () => "letter"));
+  c.append(el("div", { class: "row" }, el("button", { class: "primary", onclick: () => { S.mode = "recall"; render(); } }, "Now recall it")));
+}
+function mBuild(l, c) {
+  const ss = sentences(textOf(l));
+  if (!S.build || S.build.id !== l.id) S.build = { id: l.id, s: 0, got: [], miss: 0 };
+  const B = S.build;
+  if (B.s >= ss.length) {
+    c.append(el("div", { class: "score" }, B.miss === 0 ? "Clean build" : `${B.miss} slips`), el("div", { class: "row" },
+      el("button", { onclick: () => { S.build = null; render(); } }, "Again"),
+      el("button", { class: "primary", onclick: () => { S.mode = "recall"; render(); } }, "Now recall it")));
+    return;
+  }
+  const target = ss[B.s].split(/\s+/).filter(Boolean), rnd = seeded(l.id + B.s);
+  const pool = target.map((w, i) => ({ w, i })).sort(() => rnd() - .5);
+  c.append(el("div", { class: "eyebrow" }, `Sentence ${B.s + 1} of ${ss.length}`));
+  for (let s = 0; s < B.s; s++) c.append(el("div", { class: "muted" }, ss[s]));
+  c.append(el("div", { class: "built script" }, target.slice(0, B.got.length).join(" ")));
+  const chips = el("div", { class: "chips" });
+  for (const p of pool) {
+    if (B.got.includes(p.i)) continue;
+    chips.append(el("button", { onclick: e => {
+      const next = B.got.length;
+      if (norm(p.w) === norm(target[next])) { B.got.push(p.i); if (B.got.length === target.length) { B.s++; B.got = []; } render(); }
+      else { B.miss++; e.currentTarget.classList.add("shake"); setTimeout(() => e.currentTarget && e.currentTarget.classList.remove("shake"), 300); }
+    } }, p.w));
+  }
+  c.append(chips);
+}
+function mRecall(l, c) {
+  const ta = el("textarea", { id: "rc-" + l.id, "aria-label": "Say or type it from memory", placeholder: "From memory…" });
+  const row = el("div", { class: "row" });
+  const check = el("button", { class: "primary", onclick: () => {
+    const goal = words(textOf(l)).map(norm).filter(Boolean), said = words(ta.value).map(norm).filter(Boolean);
+    const { n, hit } = lcs(goal, said), acc = goal.length ? n / goal.length : 0;
+    grade(l, acc);
+    c.replaceChildren();
+    const raw = words(textOf(l));
+    const diff = el("div", { class: "script diff" }, raw.map((w, i) => [el("span", { class: hit[i] ? "hit" : "miss" }, w), " "]));
+    const [cls, lab] = status(l);
+    c.append(el("div", { class: "row", style: "justify-content:space-between" }, el("div", { class: "score num" }, Math.round(acc * 100) + "%"), el("span", { class: "pill " + cls }, "Next: " + lab)), diff);
+    const ls = curLines(), nextDue = ls.find(x => x.id !== l.id && ["due", "new"].includes(status(x)[0]));
+    c.append(el("div", { class: "row" },
+      el("button", { onclick: () => { S.mode = acc >= .8 ? "recall" : "fade"; S.fade = 3; render(); } }, acc >= .8 ? "Again" : "Back to Fade"),
+      nextDue ? el("button", { class: "primary", onclick: () => { S.open = nextDue.id; S.mode = prog(nextDue).fresh ? "read" : "recall"; render(); scrollTo(0, 0); } }, "Next line") :
+        el("button", { class: "primary", onclick: () => { S.open = null; render(); } }, "Done")));
+  } }, "Check");
+  row.append(check);
+  if (S.dict) {
+    const mic = el("button", {}, "Say it");
+    let base = "";
+    (S.dictUnsub || []).forEach(u => u());
+    S.dictUnsub = [];
+    S.dictUnsub.push(S.dict.onPartial(({ text }) => { if (S.dict.active()) ta.value = (base + " " + text).trim(); }));
+    S.dictUnsub.push(S.dict.onFinal(({ text }) => { base = (base + " " + text).trim(); ta.value = base; }));
+    S.dictUnsub.push(S.dict.onState(({ state }) => { mic.textContent = state === "idle" ? "Say it" : "Stop"; }));
+    mic.onclick = () => { if (S.dict.active()) S.dict.stop(); else { base = ta.value; S.dict.start().catch(e => { if (e && e.code === "not_granted") { S.dict = null; mic.remove(); } }); } };
+    row.append(mic);
+  }
+  c.append(ta, row);
+}
+
+function viewRun() {
+  const ls = curLines(), R = S.run, f = document.createDocumentFragment();
+  if (!ls.length) { S.run = null; return viewLines(); }
+  if (R.i >= ls.length) {
+    f.append(el("div", { class: "card" }, el("h2", {}, "Run complete"), el("div", { class: "row" },
+      el("button", { onclick: () => { S.run = { i: 0, reveal: false }; render(); } }, "Run again"),
+      el("button", { class: "primary", onclick: () => { S.run = null; render(); } }, "Done"))));
+    return f;
+  }
+  const l = ls[R.i];
+  f.append(el("div", { class: "row", style: "justify-content:space-between" },
+    el("button", { onclick: () => { S.run = null; render(); } }, "‹ Lines"), el("span", { class: "pill num" }, `${R.i + 1} / ${ls.length}`)));
+  f.append(el("div", {}, el("div", { class: "eyebrow" }, l.slot), el("h2", {}, l.label)));
+  if (l.cue) f.append(el("div", { class: "cue" }, l.cue));
+  const c = el("div", { class: "card" }, R.reveal ? scriptHTML(textOf(l)) : scriptHTML(textOf(l), () => "letter"));
+  f.append(c, el("div", { class: "row" },
+    el("button", { onclick: () => { R.reveal = !R.reveal; render(); } }, R.reveal ? "Letters" : "Reveal"),
+    el("button", { class: "primary", onclick: () => { R.i++; R.reveal = false; render(); scrollTo(0, 0); } }, "Next")));
+  return f;
+}
+
+function viewSunday() {
+  const f = document.createDocumentFragment(), ls = curLines();
+  const total = ls.reduce((a, l) => a + estSecs(textOf(l)), 0);
+  const prayer = ls.find(l => /prayer/i.test(l.slot));
+  f.append(el("div", { class: "card" },
+    el("div", { class: "eyebrow" }, S.sunday ? (S.sunday.label || S.sunday.date) : "Stage voice"),
+    el("div", { class: "row", style: "gap:18px" },
+      el("div", {}, el("div", { class: "big num" }, fmt(total)), el("div", { class: "muted" }, "your lines")),
+      el("div", { class: "kv num" }, "Floor", "1:30", "Average", "2:40", "Ceiling", "3:45", "Prayer", "≤ 1:15")),
+    prayer ? el("div", { class: "muted num" }, `Prayer now ${fmt(estSecs(textOf(prayer)))}`) : null,
+    S.sunday && S.sunday.plan_url && /^https:\/\//.test(S.sunday.plan_url) ? el("a", { href: S.sunday.plan_url, target: "_blank", rel: "noopener" }, "Plan in Planning Center") : null));
+  f.append(el("div", { class: "card" }, el("div", { class: "eyebrow" }, "Five checks"),
+    el("ol", { style: "margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px" },
+      ["A guest knows how long, what to do, and that nobody singles them out", "One line touches the week people live", "One line only you could say", "No plea, hedge, or filler run", "Each item ends on a beat into the music"].map(t => el("li", {}, t)))));
+  f.append(el("a", { class: "btn", href: LIB[0][1], target: "_blank", rel: "noopener" }, "Sunday readiness"));
+  return f;
+}
+function viewLibrary() {
+  const f = el("div", { class: "list" });
+  for (const [name, url] of LIB) f.append(el("a", { class: "card tap", href: url, target: "_blank", rel: "noopener", style: "text-decoration:none;color:var(--ink)" }, el("h3", {}, name)));
+  return f;
+}
+
+// ---------- boot ----------
+function webTTS() {
+  if (!("speechSynthesis" in window)) return null;
+  return { speak: (text, o = {}) => new Promise((res, rej) => {
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = o.rate || 1;
+    u.onend = res; u.onerror = rej; speechSynthesis.speak(u); }) };
+}
+function webDictation() {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
+  let rec = null, on = false; const h = { p: new Set(), f: new Set(), s: new Set() };
+  const sub = (set, fn) => { set.add(fn); return () => set.delete(fn); };
+  const state = st => h.s.forEach(fn => fn({ state: st }));
+  return {
+    active: () => on,
+    onPartial: fn => sub(h.p, fn), onFinal: fn => sub(h.f, fn), onState: fn => sub(h.s, fn),
+    start: () => new Promise((res, rej) => {
+      rec = new R(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true;
+      rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript;
+        (e.results[i].isFinal ? h.f : h.p).forEach(fn => fn({ text: t })); } };
+      rec.onerror = e => { on = false; state("idle"); rej({ code: e.error === "not-allowed" ? "not_granted" : "unavailable" }); };
+      rec.onend = () => { on = false; state("idle"); };
+      try { rec.start(); on = true; state("listening"); res(); } catch (e) { rej({ code: "unavailable" }); }
+    }),
+    stop: async () => { if (rec) rec.stop(); },
+  };
+}
+function start() {
+  S.tts = webTTS(); S.dict = webDictation();
+  render();
+  load();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+start();
+})();
+</script>
+</body>
+</html>
