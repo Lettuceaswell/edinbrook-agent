@@ -5,6 +5,15 @@
    "label": "Nov 29 · Advent 1 · Christmas Carols part 1",
    "plan_url": "https://services.planningcenteronline.com/plans/90962184",
    "id": "2026-11-29"
+  },
+  {
+   "id": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "time": "18:30",
+   "kind": "event",
+   "label": "Dec 6 · Carols of Christmas · 6:30 PM",
+   "short": "Carols 6:30 PM",
+   "plan_url": "https://services.planningcenteronline.com/plans/93164402"
   }
  ],
  "lines": [
@@ -47,6 +56,182 @@
    "secs_max": 40,
    "slot": "Before Song #4",
    "id": "2026-11-29__bridge"
+  },
+  {
+   "id": "2026-12-06-carols__welcome",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 1,
+   "slot": "Welcome",
+   "label": "Welcome",
+   "secs_max": 50,
+   "cue": "From the piano at 6:30. Then straight into Rudolph, kids up front.",
+   "draft": "Merry Christmas, and welcome to Carols of Christmas! I’m Levi. I lead worship here at Edinbrook, and if this is your first time with us, I’m really glad you came. Here’s the night: about forty-five minutes of singing. Songs for the kids first, then the ones you know from the radio, then the old carols. The words are on the screens, and nobody’s grading. Kids, find a spot on the floor up front. These first ones are yours."
+  },
+  {
+   "id": "2026-12-06-carols__jingle",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 2,
+   "slot": "Kids songs",
+   "label": "Before Jingle Bells",
+   "secs_max": 10,
+   "cue": "Off the end of Rudolph.",
+   "draft": "Grown-ups, get your car keys out. Those are your jingle bells. And everybody shouts the “Hey!”"
+  },
+  {
+   "id": "2026-12-06-carols__frosty",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 3,
+   "slot": "Kids songs",
+   "label": "Before Frosty",
+   "secs_max": 10,
+   "cue": "Off the end of Jingle Bells.",
+   "draft": "On “thumpety thump thump,” stomp your feet."
+  },
+  {
+   "id": "2026-12-06-carols__santa",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 4,
+   "slot": "Kids songs",
+   "label": "Before Santa Claus",
+   "secs_max": 10,
+   "cue": "Off the end of Frosty.",
+   "draft": "Last loud one. Kids, sing it like he’s listening."
+  },
+  {
+   "id": "2026-12-06-carols__manger",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 5,
+   "slot": "Kids songs",
+   "label": "Before Away In A Manger",
+   "secs_max": 15,
+   "cue": "Off the end of Santa. Verses 1 and 3.",
+   "draft": "Kids, sit right where you are for this one. It’s a lullaby, the first Christmas song a lot of us ever learned. Let’s sing it soft."
+  },
+  {
+   "id": "2026-12-06-carols__manger-after",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 6,
+   "slot": "Kids songs",
+   "label": "After Away In A Manger",
+   "secs_max": 10,
+   "cue": "Off the last chord of Away In A Manger, before White Christmas.",
+   "draft": "Kids, give yourselves a hand. Head back to your families."
+  },
+  {
+   "id": "2026-12-06-carols__white",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 7,
+   "slot": "Radio songs",
+   "label": "Before White Christmas",
+   "secs_max": 20,
+   "cue": "As the kids head back to their families.",
+   "draft": "Irving Berlin’s “White Christmas” came out in 1942, the first full Christmas of the war. Bing Crosby’s recording is still the best-selling single of all time. It’s a song about missing home."
+  },
+  {
+   "id": "2026-12-06-carols__haveyourself",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 8,
+   "slot": "Radio songs",
+   "label": "Before Have Yourself",
+   "secs_max": 15,
+   "cue": "Off the end of The Christmas Song. Piano only.",
+   "draft": "This one’s from 1944, still the war. Listen for the line “if the fates allow.” It’s a hopeful song with an ache underneath."
+  },
+  {
+   "id": "2026-12-06-carols__reach",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 9,
+   "slot": "Reading",
+   "label": "What these songs reach for",
+   "secs_max": 45,
+   "cue": "From the piano, right off the last chord of Have Yourself. Then read Isaiah 9:2, 6-7 off the screens.",
+   "draft": "Listen to what those songs are reaching for. Home. The people we love gathered close. “From now on, our troubles will be out of sight.” Some of you walked in tonight with an empty chair at your table, or a year you’d rather forget. Those songs hope it gets better. The old carols tell us why it can. Seven hundred years before Jesus was born, the prophet Isaiah wrote this to people living through dark days."
+  },
+  {
+   "id": "2026-12-06-carols__emmanuel",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 10,
+   "slot": "Old carols",
+   "label": "Before O Come, O Come Emmanuel",
+   "secs_max": 25,
+   "cue": "After Isaiah. Verses 1, 4, 7, then straight into The First Noel.",
+   "draft": "The words of this carol come from prayers monks sang more than a thousand years ago, in the last week before Christmas. “Emmanuel” is a name from the Bible. It means “God with us.” This is a song for anybody who’s waiting on something."
+  },
+  {
+   "id": "2026-12-06-carols__hark",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 11,
+   "slot": "Old carols",
+   "label": "Before Hark The Herald",
+   "secs_max": 20,
+   "cue": "Off the end of The First Noel.",
+   "draft": "“Hark” is an old word for “listen,” and a herald is a messenger. So the title means “Listen, the messenger angels are singing.” In verse three you’ll hear a name from Isaiah: Prince of Peace."
+  },
+  {
+   "id": "2026-12-06-carols__angels",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 12,
+   "slot": "Old carols",
+   "label": "Before Angels We Have Heard On High",
+   "secs_max": 30,
+   "cue": "Off the end of Hark. Point to each side as you say it.",
+   "draft": "The chorus of this one is in Latin: Gloria in excelsis Deo. It means “Glory to God in the highest.” Let’s split the room. First chorus, this side sings the Gloria. Second chorus, that side. Last chorus, everybody, and hold that long note as long as you can."
+  },
+  {
+   "id": "2026-12-06-carols__holynight",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 13,
+   "slot": "Old carols",
+   "label": "Before O Holy Night",
+   "secs_max": 35,
+   "cue": "Off the held Gloria. You take the verses.",
+   "draft": "This is the carol everybody loves and almost nobody can sing. So I’ll take the verses, and you come in on “Fall on your knees,” and on “Christ is the Lord” in the second verse. The English words came from an American who fought slavery. Listen for this line: “Chains shall he break, for the slave is our brother.”"
+  },
+  {
+   "id": "2026-12-06-carols__luke",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 14,
+   "slot": "Closing",
+   "label": "Before Luke 2",
+   "secs_max": 15,
+   "cue": "Off the end of O Holy Night. Then read Luke 2:8-14 off the screens, and say \"Let's stand\" into O Come All Ye Faithful.",
+   "draft": "Here’s where all of this comes from. Listen for the words we sang in Latin a few minutes ago."
+  },
+  {
+   "id": "2026-12-06-carols__prayer",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 15,
+   "slot": "Closing",
+   "label": "Closing Prayer",
+   "secs_max": 60,
+   "cue": "Room stays standing after O Come All Ye Faithful.",
+   "draft": "God, thank you for tonight. For these old songs, and for every person in this room. Some of us came in carrying a lot this year. Thank you that Christmas means you didn’t stay far away. You came close, as a baby in a manger, to be God with us. Meet each person here this month, in the waiting and in the celebrating. Fill our homes with your peace. In Jesus’ name, amen."
+  },
+  {
+   "id": "2026-12-06-carols__sendoff",
+   "set": "2026-12-06-carols",
+   "date": "2026-12-06",
+   "order": 16,
+   "slot": "Closing",
+   "label": "Send-off + Christmas Eve",
+   "secs_max": 45,
+   "cue": "After the amen, then Joy to the World all the way out.",
+   "draft": "That’s why we do this. We want you to know Jesus, the one all these songs are about. Christmas Eve is Thursday the 24th, at 10 and at 4, right here. We’ll sing these carols again and end with Silent Night by candlelight. Bring somebody with you. Our last song was written more than 300 years ago by Isaac Watts, from Psalm 98. He wrote it less about the manger than about the King coming back to make everything right. Let’s sing it all the way out the door."
   }
  ]
 }

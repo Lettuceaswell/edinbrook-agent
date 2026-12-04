@@ -161,7 +161,7 @@ function lcs(a, b) { // word-level LCS alignment
 // ---------- spaced repetition ----------
 function sundayCap() {
   if (!S.sunday) return null;
-  const d = new Date(S.sunday.date + "T07:30:00"); return d > new Date() ? d : null;
+  const d = new Date(S.sunday.date + "T" + (S.sunday.time || "07:30") + ":00"); return d > new Date() ? d : null;
 }
 function prog(l) {
   const p = S.progress[l.id];
@@ -193,10 +193,23 @@ async function grade(l, acc) {
 function persist() { store.set("cache", { sundays: S.sundays, lines: S.lines, progress: S.progress }); }
 function pickSunday() {
   const today = new Date().toISOString().slice(0, 10);
-  const up = S.sundays.filter(s => s.date >= today).sort((a, b) => a.date.localeCompare(b.date));
-  S.sunday = up[0] || S.sundays.slice().sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+  const up = S.sundays.filter(s => s.date >= today).sort((a, b) => a.date.localeCompare(b.date) || (a.time || "07:30").localeCompare(b.time || "07:30"));
+  const keep = S.sunday && S.sundays.find(s => sid(s) === sid(S.sunday) && s.date >= today);
+  S.sunday = keep || up[0] || S.sundays.slice().sort((a, b) => b.date.localeCompare(a.date))[0] || null;
 }
-const curLines = () => S.sunday ? S.lines.filter(l => l.date === S.sunday.date).sort((a, b) => a.order - b.order) : [];
+// A set is a Sunday morning (id = date) or an event (own id, lines carry `set`).
+const sid = s => s.id || s.date;
+const lineSet = l => l.set || l.date;
+const isEvent = () => !!(S.sunday && S.sunday.kind === "event");
+function setSwitch() {
+  const today = new Date().toISOString().slice(0, 10);
+  const up = S.sundays.filter(s => s.date >= today).sort((a, b) => a.date.localeCompare(b.date) || (a.time || "07:30").localeCompare(b.time || "07:30"));
+  if (up.length < 2) return null;
+  return el("div", { class: "row", style: "gap:6px;flex-wrap:wrap" }, ...up.map(s =>
+    el("button", { class: "pill" + (sid(s) === sid(S.sunday) ? " on" : ""), style: sid(s) === sid(S.sunday) ? "border-color:var(--ink);color:var(--ink)" : "",
+      onclick: () => { S.sunday = s; S.open = null; render(); } }, s.short || s.label || s.date)));
+}
+const curLines = () => S.sunday ? S.lines.filter(l => lineSet(l) === sid(S.sunday)).sort((a, b) => a.order - b.order) : [];
 async function load() {
   const c = store.get("cache", null);
   if (c) { Object.assign(S, { sundays: c.sundays || [], lines: c.lines || [], progress: c.progress || {} }); overlayMine(); pickSunday(); render(); }
@@ -237,13 +250,14 @@ function viewLines() {
   if (!S.sunday) { f.append(emptyState(S.loaded ? "No script yet. Ask Claude for this Sunday's lines." : "Loading lines…")); return f; }
   const ls = curLines(), total = ls.reduce((a, l) => a + estSecs(textOf(l)), 0);
   const due = ls.filter(l => ["due", "new"].includes(status(l)[0]));
+  const sw = setSwitch(); if (sw) f.append(sw);
   f.append(el("div", { class: "row", style: "justify-content:space-between" },
     el("div", { style: "flex:1;min-width:0" }, el("div", { class: "eyebrow" }, S.sunday.label || S.sunday.date)),
     el("span", { class: "pill num" }, fmt(total))));
   const bar = el("div", { class: "bar", title: "1:30 floor · 2:15 average · 3:45 ceiling" },
     el("i", { style: `width:${Math.min(100, total / BUDGET.ceil * 100)}%` }),
     el("b", { style: `left:${BUDGET.floor / BUDGET.ceil * 100}%` }), el("b", { style: `left:${BUDGET.avg / BUDGET.ceil * 100}%` }));
-  f.append(bar);
+  if (!isEvent()) f.append(bar);
   f.append(el("div", { class: "row" },
     el("button", { class: "primary", disabled: !due.length, onclick: () => { S.open = due[0].id; S.mode = prog(due[0]).fresh ? "read" : "recall"; render(); } },
       due.length ? `Practice ${due.length} due` : "All caught up"),
@@ -428,7 +442,7 @@ function viewSunday() {
     el("div", { class: "eyebrow" }, S.sunday ? (S.sunday.label || S.sunday.date) : "Stage voice"),
     el("div", { class: "row", style: "gap:18px" },
       el("div", {}, el("div", { class: "big num" }, fmt(total)), el("div", { class: "muted" }, "your lines")),
-      el("div", { class: "kv num" }, "Floor", "1:30", "Average", "2:15", "Ceiling", "3:45", "Prayer", "≤ 1:15")),
+      isEvent() ? null : el("div", { class: "kv num" }, "Floor", "1:30", "Average", "2:15", "Ceiling", "3:45", "Prayer", "≤ 1:15")),
     prayer ? el("div", { class: "muted num" }, `Prayer now ${fmt(estSecs(textOf(prayer)))}`) : null,
     S.sunday && S.sunday.plan_url && /^https:\/\//.test(S.sunday.plan_url) ? el("a", { href: S.sunday.plan_url, target: "_blank", rel: "noopener" }, "Plan in Planning Center") : null));
   f.append(el("div", { class: "card" }, el("div", { class: "eyebrow" }, "Five checks"),
