@@ -14,6 +14,13 @@
    "label": "Dec 6 · Carols of Christmas · 6:30 PM",
    "short": "Carols 6:30 PM",
    "plan_url": "https://services.planningcenteronline.com/plans/93164402"
+  },
+  {
+   "id": "2026-12-13",
+   "date": "2026-12-13",
+   "label": "Dec 13 · Advent 3 · What Child Is This",
+   "plan_url": "https://services.planningcenteronline.com/plans/93133146",
+   "plan_sig": "3dca375be560"
   }
  ],
  "lines": [
@@ -221,6 +228,46 @@
    "secs_max": 45,
    "cue": "After the amen, then Joy to the World all the way out.",
    "draft": "That’s why we do this. We want you to know Jesus, the one all these songs are about. Christmas Eve is Thursday the 24th, at 10 and at 4, right here. We’ll sing these carols again and end with Silent Night by candlelight. Bring somebody with you. Our last song was written more than 300 years ago by Isaac Watts, from Psalm 98. He wrote it less about the manger than about the King coming back to make everything right. Let’s sing it all the way out the door."
+  },
+  {
+   "id": "2026-12-13__open",
+   "date": "2026-12-13",
+   "order": 1,
+   "slot": "Before Song #1",
+   "label": "Orient + call",
+   "secs_max": 40,
+   "cue": "After the countdown, before O Come, O Come Emmanuel. Recall one real reason you're glad to be there before you speak.",
+   "draft": "Good morning, **Edinbrook**. If you're new, here's what's next: we'll sing for about **fifteen** minutes. Sing as much as you like, or simply **listen**. Nobody's going to put you on the **spot**. We'll start with a very old song, a prayer for God to come **close**. \"Emmanuel\" means \"God **with us**.\" Let's stand together and **sing** it."
+  },
+  {
+   "id": "2026-12-13__moment",
+   "date": "2026-12-13",
+   "order": 2,
+   "slot": "Into Song #3",
+   "label": "Pastoral moment",
+   "secs_max": 45,
+   "cue": "Off the last chord of Joy to the World, keys hold a pad, before Worthy. Eyes up, from memory. Keep the detail small and true.",
+   "draft": "Church, here's something from my **week**. [your detail: one small, true moment this week when you felt the weight of something you'd done, or failed to do]. Here's what this next song says: \"It was my cross you **bore**.\" And then: \"Now my shame is **gone**.\" That's not something we earn by Sunday. It's **already** done. Let's sing it like it's **true**."
+  },
+  {
+   "id": "2026-12-13__prayer",
+   "date": "2026-12-13",
+   "order": 3,
+   "slot": "Prayer",
+   "label": "Gather the room",
+   "secs_max": 75,
+   "cue": "After Worthy, over a pad. The greeting cue at the end is a cue, not an item.",
+   "draft": "Let's pray. God, some of us walked in today carrying a **lot**: [your detail: one true thing from this week the whole room shares]. You see all of it. Thank you that you didn't stay far **away**. You came as a baby, Emmanuel, God **with us**. You are worthy, and we are **yours**. We want every person in this room to **know you**, Jesus, not only to know about you. Meet us in the waiting, and give us open **hearts**. In Jesus' name, amen. Before we go on, turn to someone near you and say good **morning**."
+  },
+  {
+   "id": "2026-12-13__bridge",
+   "date": "2026-12-13",
+   "order": 4,
+   "slot": "Before Song #4",
+   "label": "Bridge, send-off, invite",
+   "secs_max": 40,
+   "cue": "After the message, before What Child Is This. Catch one phrase from the sermon while it's preached and drop it into the gap.",
+   "draft": "We heard, \"[**one phrase from the sermon**].\" This next carol asks one **question**: what child is this? Its last verse answers it: the cross he bore, for me, for **you**. Then we'll close with Living Hope, because the story doesn't end at the **cross**. If you met someone new, they probably liked you **more** than you think. After the last song, go **find** them. Let's stand."
   }
  ]
 }
