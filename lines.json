@@ -21,6 +21,13 @@
    "label": "Dec 13 · Advent 3 · What Child Is This",
    "plan_url": "https://services.planningcenteronline.com/plans/93133146",
    "plan_sig": "3dca375be560"
+  },
+  {
+   "id": "2026-12-20",
+   "date": "2026-12-20",
+   "label": "Dec 20 · Advent 4 · O Come All Ye Faithful",
+   "plan_url": "https://services.planningcenteronline.com/plans/93133147",
+   "plan_sig": "a9d81742a06d"
   }
  ],
  "lines": [
@@ -268,6 +275,36 @@
    "secs_max": 40,
    "cue": "After the message, before What Child Is This. Catch one phrase from the sermon while it's preached and drop it into the gap.",
    "draft": "We heard, \"[**one phrase from the sermon**].\" This next carol asks one **question**: what child is this? Its last verse answers it: the cross he bore, for me, for **you**. Then we'll close with Living Hope, because the story doesn't end at the **cross**. If you met someone new, they probably liked you **more** than you think. After the last song, go **find** them. Let's stand."
+  },
+  {
+   "id": "2026-12-20__open",
+   "date": "2026-12-20",
+   "order": 1,
+   "slot": "Before Song #1",
+   "label": "Orient + call",
+   "secs_max": 40,
+   "cue": "After the countdown, before Angels We Have Heard On High. Recall one real reason you're glad to be there before you speak.",
+   "draft": "Good morning, **Edinbrook**. If you're new, welcome. We'll sing for about **fifteen** minutes. Sing along, or simply **listen**. Our first carol has a chorus in Latin: \"Gloria in excelsis Deo.\" It means \"Glory to God in the **highest**.\" It's what the angels sang the night Jesus was **born**. Let's stand together and **sing** it."
+  },
+  {
+   "id": "2026-12-20__prayer",
+   "date": "2026-12-20",
+   "order": 2,
+   "slot": "Prayer",
+   "label": "Gather the room",
+   "secs_max": 75,
+   "cue": "After Hymn of Heaven, over a pad. The greeting cue at the end is a cue, not an item. Item 3 rests this week: let the first set run with no talking.",
+   "draft": "Let's pray. God, five days until **Christmas**, and some of us walked in tired: [your detail: one true thing from this week the whole room shares]. Thank you that you didn't wait for us to have it **together**. You came close, as a baby, God **with us**. And one day every tear is **gone**, and we'll see you face to face. Holy, holy are **you**. We want every person in this room to **know you**, Jesus, not only to know about you. Give us rest this week, and open **hearts**. In Jesus' name, amen. Before we go on, turn to someone near you and say good **morning**."
+  },
+  {
+   "id": "2026-12-20__bridge",
+   "date": "2026-12-20",
+   "order": 3,
+   "slot": "Before Song #4",
+   "label": "Bridge, send-off, invite",
+   "secs_max": 40,
+   "cue": "After the message, before O Come All Ye Faithful. Catch one phrase from the sermon while it's preached and drop it into the gap. Then King of Kings to close.",
+   "draft": "We heard Jesus say, \"Come to me, all you who are **weary**.\" [your detail: or the phrase from today's sermon]. We don't come because we're **triumphant**. We come because **he** is. So let's sing this old invitation like we **mean** it: O come. If you met someone new today, they probably liked you **more** than you think. After the last song, go **find** them. Let's stand."
   }
  ]
 }
