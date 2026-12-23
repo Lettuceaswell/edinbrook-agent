@@ -37,6 +37,13 @@
    "label": "Dec 24 · Christmas Eve · 10 AM + 4 PM",
    "short": "Christmas Eve",
    "plan_url": "https://services.planningcenteronline.com/plans/93164462"
+  },
+  {
+   "id": "2026-12-27",
+   "date": "2026-12-27",
+   "label": "Dec 27 · Go Tell It On The Mountain",
+   "plan_url": "https://services.planningcenteronline.com/plans/93133148",
+   "plan_sig": "d488c91a4e91"
   }
  ],
  "lines": [
@@ -391,6 +398,36 @@
    "secs_max": 40,
    "cue": "No introduction. Read it slowly while the light spreads, one breath between lines. These are your last words. Silent Night is next.",
    "draft": "The people who walk in **darkness** will see a great **light**. For those who live in a land of deep darkness, a light will **shine**. For a child is born to **us**, a son is given to **us**. The government will rest on his shoulders. And he will be called: Wonderful Counselor, Mighty God, Everlasting Father, Prince of **Peace**."
+  },
+  {
+   "id": "2026-12-27__open",
+   "date": "2026-12-27",
+   "order": 1,
+   "slot": "Before Song #1",
+   "label": "Orient + call",
+   "secs_max": 40,
+   "cue": "After the countdown, before Hark The Herald.",
+   "draft": "Good morning, **Edinbrook**. If you're new, welcome. We'll sing for about **fifteen** minutes. Sing along, or simply **listen**. Nobody's going to put you on the **spot**. Our first carol starts with an old word: \"Hark.\" It means \"**listen**.\" The angels had news too good to keep **quiet**. Let's stand together and **sing** it."
+  },
+  {
+   "id": "2026-12-27__prayer",
+   "date": "2026-12-27",
+   "order": 2,
+   "slot": "Prayer",
+   "label": "Gather the room",
+   "secs_max": 75,
+   "cue": "After Holy Forever, over a pad. The greeting cue at the end is a cue, not an item. Item 3 rests this week: let the first set run with no talking.",
+   "draft": "Let's pray. God, Christmas Day has come and gone. Some of us walked in **full** today, and some of us walked in **tired**. You see every one of us. Thank you that the good news didn't end on the **twenty-fifth**. Jesus, your name is the **highest**, and you came close enough to know **ours**. We want every person in this room to **know you**, not only to know about you. Quiet our hearts, and help us hear **you**. In Jesus' name, amen. Before we go on, turn to someone near you and say good **morning**."
+  },
+  {
+   "id": "2026-12-27__bridge",
+   "date": "2026-12-27",
+   "order": 3,
+   "slot": "Before Song #4",
+   "label": "Bridge, send-off, invite",
+   "secs_max": 40,
+   "cue": "After the message, before Go Tell It On The Mountain. Works as is. If a phrase from the sermon sticks with you, open with it. Then I Speak Jesus to close.",
+   "draft": "The shepherds went to see Jesus for **themselves**, and then they couldn't keep it **quiet**. This carol is what they did **next**: go, tell it. This week it can be that simple. One person, and one true thing Jesus has done for **you**. If you met someone new today, they probably liked you **more** than you think. After the last song, go **find** them. Let's stand."
   }
  ]
 }
