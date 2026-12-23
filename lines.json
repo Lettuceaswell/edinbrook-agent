@@ -28,6 +28,15 @@
    "label": "Dec 20 · Advent 4 · O Come All Ye Faithful",
    "plan_url": "https://services.planningcenteronline.com/plans/93133147",
    "plan_sig": "a9d81742a06d"
+  },
+  {
+   "id": "2026-12-24-eve",
+   "date": "2026-12-24",
+   "time": "10:00",
+   "kind": "event",
+   "label": "Dec 24 · Christmas Eve · 10 AM + 4 PM",
+   "short": "Christmas Eve",
+   "plan_url": "https://services.planningcenteronline.com/plans/93164462"
   }
  ],
  "lines": [
@@ -305,6 +314,83 @@
    "secs_max": 40,
    "cue": "After the message, before O Come All Ye Faithful. Catch one phrase from the sermon while it's preached and drop it into the gap. Then King of Kings to close.",
    "draft": "We heard Jesus say, \"Come to me, all you who are **weary**.\" [your detail: or the phrase from today's sermon]. We don't come because we're **triumphant**. We come because **he** is. So let's sing this old invitation like we **mean** it: O come. If you met someone new today, they probably liked you **more** than you think. After the last song, go **find** them. Let's stand."
+  },
+  {
+   "id": "2026-12-24-eve__open",
+   "set": "2026-12-24-eve",
+   "date": "2026-12-24",
+   "order": 1,
+   "slot": "Joy intro",
+   "label": "Open",
+   "secs_max": 6,
+   "cue": "Over the intro of Joy to the World. At 4:00, say \"Good afternoon.\"",
+   "draft": "Good morning, **church**! Merry **Christmas**! Let's stand and **sing**!"
+  },
+  {
+   "id": "2026-12-24-eve__welcome",
+   "set": "2026-12-24-eve",
+   "date": "2026-12-24",
+   "order": 2,
+   "slot": "Quick Welcome",
+   "label": "Welcome, then worship",
+   "secs_max": 40,
+   "cue": "Off the end of Joy to the World, band holds under you. Eyes up. The angels line hands straight to Angels We Have Heard On High.",
+   "draft": "Welcome to **Edinbrook**. Maybe it's your first time here. You're not the only **one**. Maybe it's been a while. Maybe somebody who loves you talked you **into** it. However you got here, we're so glad you **came**. The first people to hear about Jesus were shepherds, working the night shift. And the sky filled with angels, **praising** God. Today we get to join **in**. So let's give him our **worship**."
+  },
+  {
+   "id": "2026-12-24-eve__greet",
+   "set": "2026-12-24-eve",
+   "date": "2026-12-24",
+   "order": 3,
+   "slot": "Greeting",
+   "label": "Greet, no prayer",
+   "secs_max": 15,
+   "cue": "Off the last chord of the carols. No prayer here. Joshua is next.",
+   "draft": "Before you sit down, turn to somebody near you and wish them a Merry **Christmas**. Then ask them one question: what's your **favorite** carol?"
+  },
+  {
+   "id": "2026-12-24-eve__prayer",
+   "set": "2026-12-24-eve",
+   "date": "2026-12-24",
+   "order": 4,
+   "slot": "Prayer",
+   "label": "Prayer into the message",
+   "secs_max": 35,
+   "cue": "Off the end of O Holy Night, over a pad, as Pastor Brent walks out. The first lines come from the song.",
+   "draft": "Let's pray. God, thank you for that holy **night**. You gave a weary world a thrill of **hope**. Some of us walked in **weary** today, and you see every one of us. Thank you that you came **close**. Quiet our hearts now. Speak through Pastor Brent, and help us hear **you**. In Jesus' name, amen."
+  },
+  {
+   "id": "2026-12-24-eve__bible",
+   "set": "2026-12-24-eve",
+   "date": "2026-12-24",
+   "order": 5,
+   "slot": "Candle Instructions",
+   "label": "Bible, candles, stay seated",
+   "secs_max": 45,
+   "cue": "After Pastor Brent's prayer. Go slowly on the first two lines, and pause after \"no strings attached.\"",
+   "draft": "Maybe you made a decision **today**. Or maybe you're only **thinking** about making a change in your life. Either way, we have a **gift** for you. It's a Bible, with a resource that shows you how to study it. It's out in the lobby, it's yours, and there are no strings **attached**. In a short time, we'll light our **candles** together. For now, stay **seated**, and let's worship Jesus, the **Light** of the World."
+  },
+  {
+   "id": "2026-12-24-eve__candles",
+   "set": "2026-12-24-eve",
+   "date": "2026-12-24",
+   "order": 6,
+   "slot": "Candle Lighting",
+   "label": "Stand + candle safety",
+   "secs_max": 15,
+   "cue": "Right after Light Of The World. Then straight into the reading.",
+   "draft": "Let's **stand** as the flame comes around the room. If your candle is **lit**, hold it straight up. If it's **unlit**, tip it into the flame."
+  },
+  {
+   "id": "2026-12-24-eve__isaiah",
+   "set": "2026-12-24-eve",
+   "date": "2026-12-24",
+   "order": 7,
+   "slot": "Candle Lighting",
+   "label": "Isaiah 9:2, 6 (NLT)",
+   "secs_max": 40,
+   "cue": "No introduction. Read it slowly while the light spreads, one breath between lines. These are your last words. Silent Night is next.",
+   "draft": "The people who walk in **darkness** will see a great **light**. For those who live in a land of deep darkness, a light will **shine**. For a child is born to **us**, a son is given to **us**. The government will rest on his shoulders. And he will be called: Wonderful Counselor, Mighty God, Everlasting Father, Prince of **Peace**."
   }
  ]
 }
